@@ -1,0 +1,46 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: foodradar-postgres
+    environment:
+      POSTGRES_USER: foodradar
+      POSTGRES_PASSWORD: foodradar123
+      POSTGRES_DB: foodradar
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: foodradar-redis
+    ports:
+      - "6379:6379"
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: foodradar-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: foodradar-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: foodradar
+      RABBITMQ_DEFAULT_PASS: foodradar123
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: foodradar-network

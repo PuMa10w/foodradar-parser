@@ -1,0 +1,11 @@
+{
+  "dashboard": {
+    "title": "FoodRadar Moscow",
+    "panels": [
+      {"title": "Запросы в API", "type": "graph", "targets": [{"expr": "rate(http_requests_total[5m]]"}]},
+      {"title": "Средняя цена товаров", "type": "stat", "targets": [{"expr": "avg(product_price)"}]},
+      {"title": "Активные пользователи", "type": "graph", "targets": [{"expr": "active_users"}]},
+      {"title": "Успешные парсинги", "type": "stat", "targets": [{"expr": "scrape_success_total"}]}
+    ]
+  }
+}

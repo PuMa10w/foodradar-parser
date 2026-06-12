@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foodradar-frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: foodradar-frontend
+  template:
+    metadata:
+      labels:
+        app: foodradar-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/foodradar/foodradar-frontend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NEXT_PUBLIC_API_URL
+              value: "https://api.foodradar.moscow"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foodradar-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: foodradar-backend
+  template:
+    metadata:
+      labels:
+        app: foodradar-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/foodradar/foodradar-backend:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: foodradar-secrets
+                  key: database-url
+            - name: REDIS_URL
+              value: "redis://redis:6379"

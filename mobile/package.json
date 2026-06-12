@@ -1,0 +1,17 @@
+{
+  "name": "foodradar-mobile",
+  "version": "0.1.0",
+  "main": "App.tsx",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.74.3",
+    "@react-navigation/native": "^6.1.7",
+    "@react-navigation/bottom-tabs": "^6.5.1",
+    "lucide-react-native": "^0.293.0"
+  }
+}

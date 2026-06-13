@@ -48,3 +48,27 @@
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-thumb { @apply bg-primary/20 rounded-full; }
+/* Mobile fixes */
+@layer base {
+  /* iOS Safari fixes */
+  input[type="search"] {
+    -webkit-appearance: none;
+  }
+
+  /* Safe area для iPhone X+ */
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Touch targets */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Scroll smoothing */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+}

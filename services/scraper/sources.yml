@@ -1,0 +1,98 @@
+# sources.yml - Все источники для 20 магазинов
+
+# === Основные сети ===
+pyaterochka:
+  primary: "https://5ka.ru/api/v2/catalog/search"  # Публичный API
+  secondary: "https://5ka.ru/rss/sale"             # RSS акции
+  fallback: "https://catalog-ceny.ru/pятерочка"     # Альтернативный
+
+perekrestok:
+  primary: "https://www.perekrestok.ru/api/mobile/v3/catalog"
+  secondary: "https://www.perekrestok.ru/api/v2/promos"
+  fallback: "https://catalog-ceny.ru/перекрёсток"
+
+auchan:
+  primary: "https://www.auchan.ru/api/v2/search"
+  secondary: "https://www.auchan.ru/api/v2/promotions"
+  fallback: "https://catalog-ceny.ru/ашан"
+
+lenta:
+  primary: "https://www.lenta.ru/api/v1/search"
+  secondary: "https://www.lenta.ru/api/v1/offers"
+  fallback: "https://catalog-ceny.ru/лента"
+
+magnit:
+  primary: "https://www.magnet.ru/backend/catalog/api/search"
+  secondary: "https://www.magnet.ru/rss/promotions"
+  fallback: "https://catalog-ceny.ru/магнит"
+
+# === Региональные сети ===
+vkusvill:
+  primary: "https://vkusvill.ru/api/catalog"
+  secondary: "https://vkusvill.ru/api/promotions"
+  fallback: "https://catalog-ceny.ru/вкусвилл"
+
+metro:
+  primary: "https://www.metro-cc.ru/api/catalog"
+  secondary: "https://www.metro-cc.ru/api/promo"
+  fallback: "https://catalog-ceny.ru/metro"
+
+globus:
+  primary: "https://globus.ru/api/catalog"
+  secondary: "https://globus.ru/api/special"
+  fallback: "https://catalog-ceny.ru/глобус"
+
+okei:
+  primary: "https://www.okeydostavka.ru/api/catalog"
+  secondary: "https://www.okeydostavka.ru/api/sale"
+  fallback: "https://catalog-ceny.ru/окей"
+
+dixy:
+  primary: "https://dixy.ru/api/catalog"
+  secondary: "https://dixy.ru/api/promos"
+  fallback: "https://catalog-ceny.ru/дикси"
+
+azbuka_vkusa:
+  primary: "https://www.azbukavkusa.ru/api/catalog"
+  secondary: "https://www.azbukavkusa.ru/api/actions"
+  fallback: "https://catalog-ceny.ru/азбука-вкуса"
+
+samokat:
+  primary: "https://samokat.ru/api/v1/catalog"
+  secondary: "https://samokat.ru/api/v1/promotion"
+  fallback: "https://catalog-ceny.ru/самокат"
+
+yandex_lavka:
+  primary: "https://eda.yandex/api/v1/catalog"
+  secondary: "https://eda.yandex/api/v1/offers"
+  fallback: "https://catalog-ceny.ru/яндекс-лавка"
+
+vernij:
+  primary: "https://vernij.ru/api/catalog"
+  secondary: "https://vernij.ru/api/discounts"
+  fallback: "https://catalog-ceny.ru/верный"
+
+svetofor:
+  primary: "https://svetofor-online.ru/api/catalog"
+  secondary: "https://svetofor-online.ru/api/sale"
+  fallback: "https://catalog-ceny.ru/светофор"
+
+miratorg:
+  primary: "https://miratorg.ru/api/catalog"
+  secondary: "https://miratorg.ru/api/actions"
+  fallback: "https://catalog-ceny.ru/мираторг"
+
+spar:
+  primary: "https://spar.ru/api/catalog"
+  secondary: "https://spar.ru/api/promo"
+  fallback: "https://catalog-ceny.ru/spar"
+
+fixprice:
+  primary: "https://fix-price.ru/api/catalog"
+  secondary: "https://fix-price.ru/api/sale"
+  fallback: "https://catalog-ceny.ru/fix-price"
+
+smiling_rainbow:
+  primary: "https://ulykbr.ru/api/catalog"
+  secondary: "https://ulykbr.ru/api/promotion"
+  fallback: "https://catalog-ceny.ru/улыбка-радуги"

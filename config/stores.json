@@ -1,0 +1,24 @@
+{
+  "stores": [
+    {"id": "pyaterochka", "name": "Пятёрочка", "sources": ["catalog-ceny.ru", "5ka.ru/rss", "shops.moscow"]},
+    {"id": "perekrestok", "name": "Перекрёсток", "sources": ["catalog-ceny.ru", "price.ru", "sbermarket.ru"]},
+    {"id": "auchan", "name": "Ашан", "sources": ["auchan.ru/api", "catalog-ceny.ru", "price.ru"]},
+    {"id": "lenta", "name": "Лента", "sources": ["catalog-ceny.ru", "lenta.ru/api", "shops.moscow"]},
+    {"id": "magnit", "name": "Магнит", "sources": ["catalog-ceny.ru", "magnet.ru/rss", "magnet.ru/api"]},
+    {"id": "vkusvill", "name": "ВкусВилл", "sources": ["catalog-ceny.ru", "vkusvill.ru", "price.ru"]},
+    {"id": "metro", "name": "Metro", "sources": ["catalog-ceny.ru", "metro-cc.ru", "shops.moscow"]},
+    {"id": "globus", "name": "Globus", "sources": ["catalog-ceny.ru", "globus.ru/api", "price.ru"]},
+    {"id": "okay", "name": "О'КЕЙ", "sources": ["catalog-ceny.ru", "okay-market.ru", "shops.moscow"]},
+    {"id": "dixy", "name": "Дикси", "sources": ["catalog-ceny.ru", "dixy.ru", "price.ru"]},
+    {"id": "azbuka", "name": "Азбука Вкуса", "sources": ["catalog-ceny.ru", "av.ru", "shops.moscow"]},
+    {"id": "samokat", "name": "Самокат", "sources": ["catalog-ceny.ru", "samokat.ru", "price.ru"]},
+    {"id": "yandex", "name": "Яндекс Лавка", "sources": ["catalog-ceny.ru", "lavka.yandex.ru", "yandex.ru"]},
+    {"id": "verny", "name": "Верный", "sources": ["catalog-ceny.ru", "verny.ru", "price.ru"]},
+    {"id": "svetofor", "name": "Светофор", "sources": ["catalog-ceny.ru", "svetofor-retail.ru"]},
+    {"id": "mirotorg", "name": "Мираторг", "sources": ["catalog-ceny.ru", "miratorg.ru", "price.ru"]},
+    {"id": "spar", "name": "SPAR", "sources": ["catalog-ceny.ru", "spar-russia.ru", "shops.moscow"]},
+    {"id": "fixprice", "name": "Fix Price", "sources": ["catalog-ceny.ru", "fixprice.ru", "price.ru"]},
+    {"id": "ulybka", "name": "Улыбка Радуги", "sources": ["catalog-ceny.ru", "ulybka-radugi.ru"]},
+    {"id": "regional", "name": "Региональные", "sources": ["shops.moscow", "price.ru"]}
+  ]
+}

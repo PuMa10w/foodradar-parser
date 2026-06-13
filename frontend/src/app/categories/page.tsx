@@ -1,23 +1,35 @@
-import Link from 'next/link'
+// src/app/categories/[slug]/page.tsx
+import { notFound } from 'next/navigation'
 
-export default function CategoriesPage() {
-  const categories = [
-    { id: 'milk', name: 'Молочные', icon: '🥛' },
-    { id: 'bread', name: 'Хлеб', icon: '🍞' },
-    { id: 'meat', name: 'Мясо', icon: '🥩' },
+export const revalidate = 7200 // 2 часа
+
+export async function generateStaticParams() {
+  return [
+    { slug: 'milk' },
+    { slug: 'bread' },
+    { slug: 'eggs' },
+    { slug: 'meat' },
+    { slug: 'fish' },
+    { slug: 'vegetables' },
+    { slug: 'fruits' },
+    { slug: 'bakery' },
+    { slug: 'dairy' },
+    { slug: 'frozen' },
   ]
+}
 
+async function getProducts(slug: string) {
+  // TODO: подключить к реальному API
+  return []
+}
+
+export default async function CategoryPage({ params }: { params: { slug: string } }) {
+  const products = await getProducts(params.slug)
+  
   return (
-    <div className="container mx-auto py-8">
-      <h1 className="text-3xl font-bold mb-6">Категории</h1>
-      <div className="mobile-grid">
-        {categories.map(cat => (
-          <Link key={cat.id} href={`/category/${cat.id}`} className="p-6 rounded-xl bg-card border border-border text-center">
-            <span className="text-4xl mb-2 block">{cat.icon}</span>
-            <h3>{cat.name}</h3>
-          </Link>
-        ))}
-      </div>
+    <div>
+      <h1 className="text-3xl font-bold mb-6">Категория: {params.slug}</h1>
+      <ProductGrid products={products} />
     </div>
   )
 }

@@ -4,7 +4,11 @@
 import asyncio
 import aiohttp
 import json
+import os
 from typing import List, Dict, Optional
+
+# Путь к локальному кэшу
+LOCAL_CACHE_PATH = os.path.join(os.path.dirname(__file__), 'catalog-prices.json')
 
 # 20 магазинов с множеством источников
 ALL_STORES = {
@@ -71,7 +75,7 @@ ALL_STORES = {
         ]
     },
     'okey': {
-        'name': 'О'КЕЙ',
+            'name': "О'КЕЙ",
         'sources': [
             {'type': 'catalog_ceny', 'url': 'https://catalog-ceny.ru/okey'},
         ]
@@ -132,8 +136,8 @@ ALL_STORES = {
     },
 }
 
-async def fetch_with_fallback(session: aiohttp.ClientSession, store_id: str) -> Optional[List[Dict]]:
-    """Автоматически пробуем все источники"""
+async def fetch_with_fallback(session: aiohttp.ClientSession, store_id: str) -> tuple[Optional[List[Dict]], str]:
+    """Автоматически пробуем все источники, потом fallback к кэшу"""
     store = ALL_STORES[store_id]
     
     for source in store['sources']:
@@ -141,16 +145,24 @@ async def fetch_with_fallback(session: aiohttp.ClientSession, store_id: str) -> 
             if source['type'] == 'catalog_ceny':
                 products = await parse_catalog_ceny(session, source['url'])
                 if products:
-                    return products
+                    return products, 'online'
             elif source['type'] == 'rss':
                 products = await parse_rss(session, source['url'])
                 if products:
-                    return products
+                    return products, 'online'
+            elif source['type'] == 'public_api':
+                # TODO: реализовать
+                pass
         except Exception as e:
             print(f"⚠️ {store_id} source failed: {e}")
             continue
     
-    return None
+    # Fallback: локальный кэш
+    cached_products = load_local_cache(store_id)
+    if cached_products:
+        return cached_products, 'fallback'
+    
+    return None, 'unavailable'
 
 async def parse_catalog_ceny(session: aiohttp.ClientSession, url: str) -> List[Dict]:
     """Парсинг с catalog-ceny"""
@@ -167,7 +179,20 @@ async def parse_catalog_ceny(session: aiohttp.ClientSession, url: str) -> List[D
             ]
     return []
 
-async def parse_rss(session: aiohttp.ClientSession, url: str) -> List[Dict]:
+    def load_local_cache(store_id: str) -> Optional[List[Dict]]:
+        """Загрузка данных из локального кэша"""
+        try:
+            if os.path.exists(LOCAL_CACHE_PATH):
+                with open(LOCAL_CACHE_PATH, 'r', encoding='utf-8') as f:
+                    all_products = json.load(f)
+                    # Фильтруем по магазину
+                    store_products = [p for p in all_products if p.get('store') == store_id]
+                    return store_products
+        except Exception as e:
+            print(f"⚠️ Cache load error for {store_id}: {e}")
+        return None
+
+    async def parse_rss(session: aiohttp.ClientSession, url: str) -> List[Dict]:
     """Парсинг RSS"""
     import xml.etree.ElementTree as ET
     async with session.get(url, timeout=aiohttp.ClientTimeout(total=10)) as resp:

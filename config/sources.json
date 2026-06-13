@@ -1,0 +1,189 @@
+{
+  "stores": {
+    "pyaterochka": {
+      "primary": {
+        "name": "catalog-ceny.ru",
+        "url": "https://catalog-ceny.ru/search?q={query}",
+        "type": "web_scrape",
+        "format": "html"
+      },
+      "reserve_1": {
+        "name": "5ka.ru RSS",
+        "url": "https://5ka.ru/rss/sale",
+        "type": "rss",
+        "format": "xml"
+      },
+      "reserve_2": {
+        "name": "shops.moscow",
+        "url": "https://shops.moscow/catalog/?store=pyaterochka",
+        "type": "api",
+        "format": "json"
+      }
+    },
+    "perekrestok": {
+      "primary": {
+        "name": "catalog-ceny.ru",
+        "url": "https://catalog-ceny.ru/search?q={query}",
+        "type": "web_scrape",
+        "format": "html"
+      },
+      "reserve_1": {
+        "name": "price.ru",
+        "url": "https://price.ru/search?q={query}&store=perekrestok",
+        "type": "web_scrape",
+        "format": "json"
+      },
+      "reserve_2": {
+        "name": "СберМаркет API",
+        "url": "https://sbermarket.ru/api/products/search",
+        "type": "api",
+        "format": "json"
+      }
+    },
+    "auchan": {
+      "primary": {
+        "name": "auchan.ru API",
+        "url": "https://www.auchan.ru/api/v2/search?query={query}",
+        "type": "api",
+        "format": "json"
+      },
+      "reserve_1": {
+        "name": "catalog-ceny.ru",
+        "url": "https://catalog-ceny.ru/search?q={query}&store=auchan",
+        "type": "web_scrape"
+      },
+      "reserve_2": {
+        "name": "price.ru",
+        "url": "https://price.ru/store/auchan",
+        "type": "web_scrape"
+      }
+    },
+    "lenta": {
+      "primary": {
+        "name": "catalog-ceny.ru", 
+        "url": "https://catalog-ceny.ru/search?q={query}",
+        "type": "web_scrape"
+      },
+      "reserve_1": {
+        "name": "lenta.ru",
+        "url": "https://www.lenta.ru/api/catalog/search",
+        "type": "api"
+      },
+      "reserve_2": {
+        "name": "shops.moscow",
+        "url": "https://shops.moscow/catalog/?store=lenta",
+        "type": "api"
+      }
+    },
+    "magnit": {
+      "primary": {
+        "name": "catalog-ceny.ru",
+        "url": "https://catalog-ceny.ru/search?q={query}",
+        "type": "web_scrape"
+      },
+      "reserve_1": {
+        "name": "magnet.ru RSS",
+        "url": "https://www.magnet.ru/rss/promotions",
+        "type": "rss"
+      },
+      "reserve_2": {
+        "name": "magnit.ru API",
+        "url": "https://www.magnet.ru/api/v3/catalog",
+        "type": "api"
+      }
+    },
+    "vkusvill": {
+      "primary": {
+        "name": "catalog-ceny.ru",
+        "url": "https://catalog-ceny.ru/search?q={query}"
+      },
+      "reserve_1": {
+        "name": "vkusvill.ru",
+        "url": "https://vkusvill.ru/ajax/search"
+      },
+      "reserve_2": {
+        "name": "price.ru",
+        "url": "https://price.ru/store/vkusvill"
+      }
+    },
+    "metro": {
+      "primary": {
+        "name": "catalog-ceny.ru"
+      },
+      "reserve_1": {
+        "name": "metro-cc.ru",
+        "url": "https://metro-cc.ru/catalog/search"
+      },
+      "reserve_2": {
+        "name": "shops.moscow"
+      }
+    },
+    "globus": {
+      "primary": {
+        "name": "catalog-ceny.ru"
+      },
+      "reserve_1": {
+        "name": "globus.ru",
+        "url": "https://globus.ru/api/catalog"
+      },
+      "reserve_2": {
+        "name": "price.ru"
+      }
+    },
+    "okay": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "okay-market.ru"},
+      "reserve_2": {"name": "shops.moscow"}
+    },
+    "dixy": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "dixy.ru"},
+      "reserve_2": {"name": "price.ru"}
+    },
+    "azbuka_vkusa": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "av.ru"},
+      "reserve_2": {"name": "shops.moscow"}
+    },
+    "samokat": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "samokat.ru"},
+      "reserve_2": {"name": "price.ru"}
+    },
+    "yandex_lavka": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "lavka.yandex.ru"},
+      "reserve_2": {"name": "yandex.ru/market"}
+    },
+    "verny": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "verny.ru"},
+      "reserve_2": {"name": "price.ru"}
+    },
+    "svetofor": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "svetofor-retail.ru"},
+      "reserve_2": {"name": "shops.moscow"}
+    },
+    "miratorg": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "miratorg.ru"},
+      "reserve_2": {"name": "price.ru"}
+    },
+    "spar": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "spar-russia.ru"},
+      "reserve_2": {"name": "shops.moscow"}
+    },
+    "fixprice": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "fixprice.ru"},
+      "reserve_2": {"name": "price.ru"}
+    },
+    "ulybka_radugi": {
+      "primary": {"name": "catalog-ceny.ru"},
+      "reserve_1": {"name": "ulybka-radugi.ru"},
+      "reserve_2": {"name": "shops.moscow"}
+    }
+  }
+}

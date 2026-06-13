@@ -1,0 +1,12 @@
+[
+  {"id": "1", "name": "Молоко 3,2% 1л", "price": 89.9, "old_price": 99.9, "discount": 10, "store": "pyaterochka", "in_stock": true, "updated": "2024-06-13T10:00:00"},
+  {"id": "2", "name": "Молоко 3,2% 1л", "price": 79.9, "old_price": 99.9, "discount": 20, "store": "magnit", "in_stock": true, "updated": "2024-06-13T09:30:00"},
+  {"id": "3", "name": "Молоко 3,2% 1л", "price": 95.9, "store": "perekrestok", "in_stock": true, "updated": "2024-06-13T10:15:00"},
+  {"id": "4", "name": "Хлеб цельнозерновой", "price": 32.9, "store": "auchan", "in_stock": true, "updated": "2024-06-13T08:00:00"},
+  {"id": "5", "name": "Хлеб цельнозерновой", "price": 28.9, "store": "lenta", "in_stock": false, "updated": "2024-06-13T07:45:00"},
+  {"id": "6", "name": "Яйца куриные 10шт", "price": 119.9, "old_price": 149.9, "discount": 20, "store": "vkusvill", "in_stock": true, "updated": "2024-06-13T11:00:00"},
+  {"id": "7", "name": "Яйца куриные 10шт", "price": 129.9, "store": "metro", "in_stock": true, "updated": "2024-06-13T10:30:00"},
+  {"id": "8", "name": "Масло растительное 1л", "price": 189.9, "old_price": 229.9, "discount": 17, "store": "globus", "in_stock": true, "updated": "2024-06-13T09:00:00"},
+  {"id": "9", "name": "Масло растительное 1л", "price": 199.9, "store": "okay", "in_stock": true, "updated": "2024-06-13T08:30:00"},
+  {"id": "10", "name": "Сыр твёрдый 200г", "price": 249.9, "store": "dixy", "in_stock": true, "updated": "2024-06-13T10:00:00"}
+]

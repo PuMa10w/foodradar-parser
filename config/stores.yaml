@@ -1,0 +1,116 @@
+# stores.yaml - 20 магазинов с 3 источниками каждый
+
+stores:
+  pyaterochka:
+    name: "Пятёрочка"
+    primary: "https://5ka.ru/rss/sale"
+    backup1: "https://5ka.ru/sitemap.xml"
+    backup2: "mobile_api"
+    
+  perekrestok:
+    name: "Перекрёсток"
+    primary: "https://www.perekrestok.ru/api/catalog"
+    backup1: "https://www.perekrestok.ru/sitemap.xml"
+    backup2: "rss"
+    
+  magnet:
+    name: "Магнит"
+    primary: "pip:magnit-pure-api"
+    backup1: "https://apteka.magnit.ru/catalog/api"
+    backup2: "https://magnit.ru/sitemap.xml"
+    
+  lenta:
+    name: "Лента"
+    primary: "https://www.lenta.ru/sitemap.xml"
+    backup1: "rss_promos"
+    backup2: "mobile_api"
+    
+  auchan:
+    name: "Ашан"
+    primary: "https://www.auchan.ru/api/v2/search"
+    backup1: "https://www.auchan.ru/sitemap.xml"
+    backup2: "rss"
+    
+  vkusvill:
+    name: "ВкусВилл"
+    primary: "mobile_api"
+    backup1: "https://vkusvill.ru/sitemap.xml"
+    backup2: "rss"
+    
+  metro:
+    name: "Metro"
+    primary: "https://metro.ru/sitemap.xml"
+    backup1: "https://metro.ru/api/categories"
+    backup2: "rss"
+    
+  globus:
+    name: "Globus"
+    primary: "https://globus.ru/sitemap.xml"
+    backup1: "mobile_api"
+    backup2: "rss"
+    
+  okay:
+    name: "О'КЕЙ"
+    primary: "mobile_api"
+    backup1: "https://okay.ru/sitemap.xml"
+    backup2: "rss"
+    
+  dixy:
+    name: "Дикси"
+    primary: "https://dixie.ru/rss"
+    backup1: "https://dixie.ru/sitemap.xml"
+    backup2: "mobile_api"
+    
+  azbukavkusa:
+    name: "Азбука Вкуса"
+    primary: "https://azbukavkusa.ru/sitemap.xml"
+    backup1: "mobile_api"
+    backup2: "rss"
+    
+  samokat:
+    name: "Самокат"
+    primary: "mobile_api"
+    backup1: "https://samokat.ru/sitemap.xml"
+    backup2: "rss_telegram"
+    
+  yandex_lavka:
+    name: "Яндекс Лавка"
+    primary: "mobile_api"
+    backup1: "https://lavka.yandex.ru/sitemap.xml"
+    backup2: "rss"
+    
+  vernyi:
+    name: "Верный"
+    primary: "https://vernii.ru/rss"
+    backup1: "https://vernii.ru/sitemap.xml"
+    backup2: "mobile_api"
+    
+  svetofor:
+    name: "Светофор"
+    primary: "https://svetoforonline.ru/sitemap.xml"
+    backup1: "rss"
+    backup2: "mobile_api"
+    
+  miratorg:
+    name: "Мираторг"
+    primary: "https://miratorg.ru/sitemap.xml"
+    backup1: "rss"
+    backup2: "mobile_api"
+    
+  spar:
+    name: "SPAR"
+    primary: "https://spargo.ru/rss"
+    backup1: "https://spargo.ru/sitemap.xml"
+    backup2: "mobile_api"
+    
+  fixprice:
+    name: "Fix Price"
+    primary: "https://fixprice.ru/sitemap.xml"
+    backup1: "https://fixprice.ru/rss"
+    backup2: "mobile_api"
+    
+  utkoradugi:
+    name: "Улыбка Радуги"
+    primary: "mobile_api"
+    backup1: "https://smilefood.ru/sitemap.xml"
+    backup2: "rss"

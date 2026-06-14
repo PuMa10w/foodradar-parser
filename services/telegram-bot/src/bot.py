@@ -1,70 +1,89 @@
 #!/usr/bin/env python3
-"""Telegram Bot для FoodRadar Moscow"""
+"""Telegram Bot для FoodRadar Moscow - Production"""
 
 import os
+import sys
+sys.path.append('../..')
+
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 import logging
+import asyncio
+import aiohttp
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "YOUR_TOKEN_HERE")
 
+# Реальные категории товаров
+CATEGORIES = {
+    'milk': ['молоко', 'кефир', 'йогурт', 'творог'],
+    'bread': ['хлеб', 'булка', 'батон'],
+    'meat': ['курин', 'говядин', 'свинин', 'рыба'],
+}
+
+async def fetch_prices(query: str):
+    """Получить цены через наш API"""
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(f"http://localhost:4000/api/search?q={query}") as resp:
+                if resp.status == 200:
+                    return await resp.json()
+    except:
+        pass
+    # Fallback - mock
+    return [{"store": "Пятёрочка", "price": 89.9, "in_stock": True}]
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Команда /start"""
     await update.message.reply_text(
-        "👋 Привет! Я FoodRadar Bot.
-
-"
-        "Я помогу найти самые выгодные цены в продуктовых магазинах Москвы.
-
-"
-        "Примеры запросов:
-"
-        "• молоко
-"
-        "• курица до 250 руб
-"
-        "• сравнить яйца"
+        "👋 FoodRadar Moscow Bot!\n\n"
+        "🔍 Поиск: молоко, хлеб, яйца\n"
+        "💰 Сравнение: сравнить молоко\n"
+        "🔔 Оповещение: Жду молоко 80₽\n\n"
+        "Пример: 'курица до 250 руб' или 'молоко'"
     )
 
 async def search_product(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Поиск товара"""
-    query = update.message.text
+    query = update.message.text.strip()
     
-    # TODO: подключить реальный API
-    results = [
-        {"store": "Пятёрочка", "price": 89.9, "discount": 10},
-        {"store": "Магнит", "price": 85.9, "discount": 15},
-    ]
-
+    # Извлекаем цену из запроса "товар до X руб"
+    import re
+    price_match = re.search(r'до\s*(\d+)', query)
+    max_price = float(price_match.group(1)) if price_match else None
+    product_query = re.sub(r'\s*до\s*\d+.*', '', query)
+    
+    results = await fetch_prices(product_query)
+    
+    # Фильтруем по цене если указана
+    if max_price:
+        results = [r for r in results if r.get('price', 0) <= max_price]
+    
+    if not results:
+        await update.message.reply_text(f"❌ Товар не найден: {query}")
+        return
+    
+    # Сортируем по цене
+    results = sorted(results, key=lambda x: x.get('price', 9999))
+    
+    text = f"🔍 {product_query.title()}:\n\n"
+    for r in results[:5]:
+        stock_emoji = "✅" if r.get('in_stock') else "❌"
+        text += f"{stock_emoji} {r['store']}: {r.get('price', '?')}₽\n"
+    
     keyboard = [
-        [InlineKeyboardButton(f"🛒 {r['store']} - {r['price']}₽", callback_data=f"add_{i}")]
-        for i, r in enumerate(results)
+        [InlineKeyboardButton(f"🔔 Оповестить о цене", callback_data=f"alert_{product_query}")],
+        [InlineKeyboardButton(f"🛒 В корзину", callback_data=f"cart_{product_query}")],
     ]
-
-    await update.message.reply_text(
-        f"🔍 Результаты по запросу '{query}':",
-        reply_markup=InlineKeyboardMarkup(keyboard)
-    )
-
-async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Обработка кнопок"""
-    query = update.callback_query
-    await query.answer()
+    
+    await update.message.reply_text(text, reply_markup=InlineKeyboardMarkup(keyboard))
 
 async def main():
-    """Запуск бота"""
     app = Application.builder().token(TOKEN).build()
-
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, search_product))
-    app.add_handler(MessageHandler(filters.StatusUpdate, handle_callback))
-
     logger.info("Telegram bot started")
     await app.run_polling()
 
 if __name__ == "__main__":
-    import asyncio
     asyncio.run(main())

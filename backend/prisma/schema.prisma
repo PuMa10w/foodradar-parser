@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  cart      Cart[]
+  alerts    Alert[]
+  createdAt DateTime @default(now())
+}
+
+model Store {
+  id        String    @id @default(uuid())
+  name      String
+  slug      String    @unique
+  logo      String?
+  products  Product[]
+  prices    Price[]
+  rating    Float     @default(0)
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          String    @id @default(uuid())
+  name        String
+  normalized  String    // для fuzzy matching
+  image       String?
+  barcode     String?   @unique
+  categoryId  String
+  stores      Store[]
+  prices      Price[]
+  cartItems   CartItem[]
+  
+  @@index([normalized])
+  @@index([barcode])
+}
+
+model Price {
+  id        String   @id @default(uuid())
+  price     Float
+  oldPrice  Float?
+  discount  Float?
+  inStock   Boolean  @default(true)
+  productId String
+  storeId   String
+  scannedAt DateTime @default(now())
+  
+  @@index([productId, storeId])
+  @@index([scannedAt])
+}
+
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String
+  items     CartItem[]
+  total     Float      @default(0)
+}
+
+model CartItem {
+  id        String  @id @default(uuid())
+  cartId    String
+  productId String
+  quantity  Int     @default(1)
+  price     Float
+}
+
+model Alert {
+  id         String   @id @default(uuid())
+  userId     String
+  productId  String
+  targetPrice Float
+  triggered  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}

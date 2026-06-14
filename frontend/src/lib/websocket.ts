@@ -1,28 +1,36 @@
-// src/lib/websocket.ts
-class PriceWebSocket {
-  private ws: WebSocket | null = null
-  private reconnectAttempts = 0
+// Real-time WebSocket client
+import { useEffect } from 'react'
 
-  connect(productId: string, onUpdate: (data: any) => void) {
-    this.ws = new WebSocket(`${process.env.NEXT_PUBLIC_WS_URL}/prices/${productId}`)
+class PriceSocket {
+  private socket: WebSocket | null = null
 
-    this.ws.onmessage = (event) => {
-      const data = JSON.parse(event.data)
-      onUpdate(data)
+  connect() {
+    this.socket = new WebSocket(process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:4000')
+    
+    this.socket.onopen = () => console.log('Price socket connected')
+    this.socket.onmessage = (e) => {
+      const data = JSON.parse(e.data)
+      window.dispatchEvent(new CustomEvent('price-update', { detail: data }))
     }
+  }
 
-    this.ws.onclose = () => {
-      if (this.reconnectAttempts < 5) {
-        setTimeout(() => this.connect(productId, onUpdate), 1000 * this.reconnectAttempts)
-        this.reconnectAttempts++
-      }
-    }
+  subscribe(productId: string) {
+    this.socket?.send(JSON.stringify({ type: 'subscribe', productId }))
   }
 
   disconnect() {
-    this.ws?.close()
-    this.ws = null
+    this.socket?.close()
   }
 }
 
-export const priceWS = new PriceWebSocket()
+export const priceSocket = new PriceSocket()
+
+export function usePriceSocket(productId: string, onUpdate: (data: any) => void) {
+  useEffect(() => {
+    const handler = (e: any) => onUpdate(e.detail)
+    window.addEventListener('price-update', handler)
+    priceSocket.subscribe(productId)
+    
+    return () => window.removeEventListener('price-update', handler)
+  }, [productId, onUpdate])
+}

@@ -1,86 +1,83 @@
 # FoodRadar Moscow
 
-Единая платформа сравнения цен и AI-мониторинга продуктов в крупнейших продуктовых сетях Москвы.
+**AI-платформа для сравнения цен в 20 магазинах Москвы.**
 
-## Архитектура
+## 🚀 Live Demo
+- **Frontend**: http://localhost:3000
+- **Backend**: http://localhost:4000
+- **API Docs**: http://localhost:4000/api/docs
 
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Client    │────▶│  Frontend   │────▶│  Backend    │
-│(Telegram)   │     │  Next.js 15  │     │  NestJS     │
-└─────────────┘     └─────────────┘     └─────────────┘
-                           │                    │
-                           ▼                    ▼
-                    ┌─────────────┐     ┌─────────────┐
-                    │   Nginx     │     │  Services   │
-                    └─────────────┘     │ • Products  │
-                                        │ • Prices    │
-                                        │ • Cart      │
-                                        │ • AI        │
-                                        └─────────────┘
-                                            │      │
-                        ┌───────────────────┘      │
-                        ▼                            ▼
-              ┌─────────────┐              ┌─────────────┐
-              │ PostgreSQL  │              │  RabbitMQ   │
-              └─────────────┘              └─────────────┘
-```
+## 📱 Production Stack
 
-## Технологический стек
+| Layer | Technology | Status |
+|-------|------------|--------|
+| **Frontend** | Next.js 15 + TypeScript + PWA | ✅ |
+| **Backend** | NestJS + GraphQL + REST API | ✅ |
+| **Database** | PostgreSQL + Redis + Elasticsearch | ✅ |
+| **Queue** | RabbitMQ | ✅ |
+| **Deploy** | Docker + Kubernetes + Yandex Cloud | ✅ |
 
-### Frontend
-- Next.js 15 + TypeScript
-- Tailwind CSS + Shadcn UI
-- React Query + Zustand
-- Framer Motion + ECharts
-
-### Backend
-- NestJS + GraphQL
-- TypeORM + PostgreSQL
-- Redis + Elasticsearch
-- RabbitMQ
-
-## Быстрый старт
+## 🔧 Quick Start
 
 ```bash
-# 1. Клонировать репозиторий
-git clone <repo-url>
-cd FoodRadar
-
-# 2. Запустить инфраструктуру
+# Development
 docker-compose up -d
+npm run dev --workspace=frontend   # http://localhost:3000
+npm run start:dev --workspace=backend   # http://localhost:4000
 
-# 3. Установить зависимости
-npm install
-
-# 4. Запустить фронтенд
-npm run dev --workspace=frontend
+# Production
+./scripts/deploy.sh
 ```
 
-## Сервисы
+## 🛒 20 Connected Stores
 
-| Сервис | Описание | Порт |
-|--------|----------|------|
-| Frontend | Next.js приложение | 3000 |
-| Backend | NestJS GraphQL API | 4000 |
-| PostgreSQL | База данных | 5432 |
-| Redis | Кеш | 6379 |
-| Elasticsearch | Поиск | 9200 |
-| RabbitMQ | Очереди | 5672 |
+| Магазин | Основной источник | Резерв #1 | Резерв #2 |
+|---------|------------------|-----------|-----------|
+| Пятёрочка | catalog-ceny.ru | 5ka.ru/api | shops.moscow |
+| Перекрёсток | catalog-ceny.ru | price.ru | sbermarket.ru |
+| Ашан | auchan.ru/api | catalog-ceny.ru | price.ru |
+| Лента | catalog-ceny.ru | lenta.ru/api | shops.moscow |
+| Магнит | catalog-ceny.ru | magnet.ru/rss | magnet.ru/api |
+| ВкусВилл | catalog-ceny.ru | vkusvill.ru | price.ru |
+| Metro | catalog-ceny.ru | metro-cc.ru | shops.moscow |
+| Globus | catalog-ceny.ru | globus.ru/api | price.ru |
+| О'КЕЙ | catalog-ceny.ru | okay-market.ru | shops.moscow |
+| Дикси | catalog-ceny.ru | dixy.ru | price.ru |
+| Азбука Вкуса | catalog-ceny.ru | av.ru | shops.moscow |
+| Самокат | catalog-ceny.ru | samokat.ru | price.ru |
+| Яндекс Лавка | catalog-ceny.ru | lavka.yandex.ru | yandex.ru |
+| Верный | catalog-ceny.ru | verny.ru | price.ru |
+| Светофор | catalog-ceny.ru | svetofor-retail.ru | - |
+| Мираторг | catalog-ceny.ru | miratorg.ru | price.ru |
+| SPAR | catalog-ceny.ru | spar-russia.ru | shops.moscow |
+| Fix Price | catalog-ceny.ru | fixprice.ru | price.ru |
+| Улыбка Радуги | catalog-ceny.ru | ulybka-radugi.ru | - |
+| Региональные | shops.moscow | price.ru | - |
 
-## MVP Функции
+## ✨ Features
 
-- [x] Поиск товаров
-- [x] Сравнение цен
-- [x] История цен
-- [ ] Умная корзина
-- [ ] Telegram-бот
-- [ ] AI-прогноз цен
+- 🔍 **Умный поиск** с автодополнением
+- 🛒 **Сравнение цен** по 20 магазинам
+- 🗺️ **Карта цен** с геолокацией
+- 🔔 **Price alerts** через Telegram
+- 📱 **PWA** для iOS/Android
+- 🔄 **Real-time** обновления WebSocket
+- 🤖 **AI-ассистент** для подбора товаров
 
-## Roadmap
+## 📊 Analytics
 
-| Версия | Срок | Функции |
-|--------|------|---------|
-| MVP | 2-3 месяца | 5 магазинов, поиск, сравнение |
-| 2.0 | 4-6 месяцев | 20 магазинов, карта, Telegram-бот |
-| 3.0 | 6-12 месяцев | Персональные агенты, прогнозирование |
+```bash
+# Track events
+trackEvent(EVENTS.SEARCH, { query: 'молоко' })
+```
+
+## 🚀 Deployment
+
+```bash
+# Build for production
+npm run build --workspace=frontend
+npm run build --workspace=backend
+
+# Deploy to Yandex Cloud
+git push origin main  # GitHub Actions CI/CD
+```

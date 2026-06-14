@@ -4,6 +4,7 @@ import { ShoppingCart, Map, Store, BarChart3, Bell, User, Search } from 'lucide-
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { BottomNav } from '@/components/BottomNav'
+import { MobileSidebar } from '@/components/MobileSidebar'
 import { useMobileLayout } from '@/hooks/use-mobile-layout'
 
 export const metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased safe-area-inset">
+        <MobileSidebar />
         <Header />
         <main className="pb-20 md:pb-0">{children}</main>
         <Footer />
@@ -51,7 +53,7 @@ function Header() {
     <motion.header
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sticky top-0 z-40 border-b border-border bg-card/80 backdrop-blur safe-area-inset"
+      className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur safe-area-inset"
     >
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">

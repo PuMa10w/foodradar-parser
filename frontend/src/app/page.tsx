@@ -1,77 +1,77 @@
-import { ShoppingCart, TrendingDown, MapPin, Zap, Bell } from 'lucide-react'
+import { ShoppingCart, TrendingDown, MapPin, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { SearchAutocomplete } from '@/components/SearchAutocomplete'
-import { RealTimeHero } from '@/components/RealTimeHero'
+import { UltraHero } from '@/components/UltraHero'
 
 export const revalidate = 3600
 
 export default function Home() {
-  const handleSearch = (query: string) => {
-    window.location.href = `/search?q=${encodeURIComponent(query)}`
-  }
-
   return (
     <div className="min-h-screen bg-background">
-      <section className="relative flex flex-col items-center justify-center min-h-[80vh] px-4">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-        </div>
+      <UltraHero />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 text-center max-w-4xl"
-        >
-          <RealTimeHero />
-
-          <div className="mt-8 mb-16">
-            <SearchAutocomplete onSelect={handleSearch} />
+      <motion.section
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="py-24 px-4 relative"
+      >
+        <div className="absolute inset-0 bg-card/30 rounded-3xl mx-4" />
+        
+        <div className="relative max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">
+              Возможности платформы
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Всё для максимальной экономии на продуктах
+            </p>
           </div>
-        </motion.div>
-      </section>
 
-      <section className="py-20 px-4 bg-card/30">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12">Возможности платформы</h2>
           <div className="mobile-grid">
-            <FeatureCard
-              icon={<ShoppingCart className="w-8 h-8" />}
+            <FeatureGridItem
+              icon={ShoppingCart}
               title="Умная корзина"
-              description="Сравнение цен по всем магазинам за секунду"
+              desc="Сравнение цен по 20 магазинам за секунду"
               href="/cart"
             />
-            <FeatureCard
-              icon={<TrendingDown className="w-8 h-8" />}
-              title="AI-прогноз цен"
-              description="Прогноз снижения цен на товары"
+            <FeatureGridItem
+              icon={TrendingDown}
+              title="AI прогноз"
+              desc="Прогноз цен и оптимальное время покупки"
               href="/assistant"
             />
-            <FeatureCard
-              icon={<MapPin className="w-8 h-8" />}
+            <FeatureGridItem
+              icon={MapPin}
               title="Карта цен"
-              description="Анализ цен по районам Москвы"
+              desc="Лучшие предложения рядом с вас"
               href="/map"
+            />
+            <FeatureGridItem
+              icon={Zap}
+              title="Price Alerts"
+              desc="Уведомления о падении цен"
+              href="/notifications"
             />
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   )
 }
 
-function FeatureCard({ icon, title, description, href }: any) {
+function FeatureGridItem({ icon: Icon, title, desc, href }: any) {
   return (
     <Link href={href}>
       <motion.div
-        whileHover={{ y: -5, scale: 1.02 }}
-        className="p-8 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all cursor-pointer"
+        whileHover={{ y: -10, scale: 1.02 }}
+        className="p-8 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all group"
       >
-        <div className="text-primary mb-4">{icon}</div>
+        <div className="p-4 bg-primary/10 rounded-xl w-fit mb-4 group-hover:bg-primary/20 transition-all">
+          <Icon className="w-8 h-8 text-primary" />
+        </div>
         <h3 className="text-xl font-semibold mb-2">{title}</h3>
-        <p className="text-muted-foreground">{description}</p>
+        <p className="text-muted-foreground">{desc}</p>
       </motion.div>
     </Link>
   )

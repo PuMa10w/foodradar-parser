@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { BottomNav } from '@/components/BottomNav'
 import { MobileSidebar } from '@/components/MobileSidebar'
+import { WebSocketProvider } from '@/components/WebSocketProvider'
+import { PushNotifications } from '@/components/PushNotifications'
 import { useMobileLayout } from '@/hooks/use-mobile-layout'
 
 export const metadata = {
@@ -31,11 +33,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased safe-area-inset">
-        <MobileSidebar />
-        <Header />
-        <main className="pb-20 md:pb-0">{children}</main>
-        <Footer />
-        <BottomNav />
+        <WebSocketProvider>
+          <MobileSidebar />
+          <Header />
+          <main className="pb-20 md:pb-0">{children}</main>
+          <Footer />
+          <BottomNav />
+          <PushNotifications />
+        </WebSocketProvider>
       </body>
     </html>
   )

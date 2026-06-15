@@ -1,72 +1,83 @@
 #!/usr/bin/env python3
-"""Free FoodRadar Scraper - Working Version"""
+"""Free FoodRadar Scraper - Using curl for network access"""
 
-import aiohttp
-import asyncio
+import subprocess
 import json
-from bs4 import BeautifulSoup
-import logging
 import re
+import sys
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-# Рабочие публичные источники (catalog-ceny.ru)
 FREE_SOURCES = {
     'pyaterochka': 'https://catalog-ceny.ru/pyaterochka',
     'magnit': 'https://catalog-ceny.ru/magnit',
     'perekrestok': 'https://catalog-ceny.ru/perekrestok',
 }
 
-async def fetch_store_prices(session: aiohttp.ClientSession, url: str, store_name: str, limit: int = 50) -> list:
-    """Парсим цены из каталога магазина"""
+def fetch_page(url: str) -> str:
+    """Fetch page using curl"""
     try:
-        async with session.get(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; FoodRadar/1.0)'}) as resp:
-            if resp.status == 200:
-                html = await resp.text()
-                soup = BeautifulSoup(html, 'lxml')
-                products = []
-                
-                for item in soup.select('.product-thumb')[:limit]:
-                    name_elem = item.select_one('.product-name a')
-                    price_elem = item.select_one('.price_no_format')
-                    
-                    if name_elem and price_elem:
-                        name = name_elem.get_text(strip=True)
-                        price_text = price_elem.get_text(strip=True)
-                        
-                        price_match = re.search(r'(\d+[.,]?\d*)', price_text)
-                        if price_match:
-                            try:
-                                price = float(price_match.group(1).replace(',', '.'))
-                                products.append({
-                                    'name': name,
-                                    'price': price,
-                                    'store': store_name,
-                                })
-                            except ValueError:
-                                continue
-                
-                return products
+        result = subprocess.run(
+            ['curl', '-s', '--max-time', '30', url],
+            capture_output=True,
+            text=True,
+            timeout=60
+        )
+        return result.stdout
     except Exception as e:
-        logger.error(f"Error fetching {url}: {e}")
-    return []
+        print(f"Error fetching {url}: {e}", file=sys.stderr)
+        return ""
 
-async def run_scraper() -> dict:
-    """Запустить парсер всех магазинов"""
+def parse_products(html: str, store: str) -> list:
+    """Parse products from HTML"""
+    # Simple regex parsing for when lxml not available
+    products = []
+    
+    # Find product-thumb blocks
+    pattern = r'class="product-thumb"[^>]*>.*?</div>'
+    matches = re.findall(pattern, html, re.DOTALL)
+    
+    for match in matches[:50]:
+        # Extract name
+        name_match = re.search(r'class="product-name"[^>]*>([^<]+)</a>', match)
+        # Extract price
+        price_match = re.search(r'class="price_no_format"[^>]*>([^<]+)</', match)
+        
+        if name_match and price_match:
+            name = name_match.group(1).strip()
+            price_text = price_match.group(1).strip()
+            
+            price_num = re.search(r'(\d+[.,]?\d*)', price_text)
+            if price_num:
+                try:
+                    price = float(price_num.group(1).replace(',', '.'))
+                    products.append({
+                        'name': name,
+                        'price': price,
+                        'store': store,
+                        'in_stock': True,
+                    })
+                except ValueError:
+                    continue
+    
+    return products
+
+def run_scraper() -> dict:
+    """Run scraper for all stores"""
     results = {}
     
-    async with aiohttp.ClientSession() as session:
-        for store_name, url in FREE_SOURCES.items():
-            try:
-                products = await fetch_store_prices(session, url, store_name)
-                results[store_name] = products
-                logger.info(f"Parsed {len(products)} products from {store_name}")
-            except Exception as e:
-                logger.error(f"Error with {store_name}: {e}")
+    for store_name, url in FREE_SOURCES.items():
+        print(f"Fetching {store_name}...", file=sys.stderr)
+        html = fetch_page(url)
+        if html:
+            products = parse_products(html, store_name)
+            results[store_name] = products
+            print(f"Parsed {len(products)} products from {store_name}", file=sys.stderr)
+        else:
+            results[store_name] = []
     
     return results
 
 if __name__ == '__main__':
-    results = asyncio.run(run_scraper())
+    results = run_scraper()
+    total = sum(len(p) for p in results.values())
+    print(f"Total: {total} products", file=sys.stderr)
     print(json.dumps(results, ensure_ascii=False, indent=2))

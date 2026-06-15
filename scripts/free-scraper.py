@@ -16,7 +16,7 @@ def fetch_page(url: str) -> str:
     """Fetch page using curl"""
     try:
         result = subprocess.run(
-            ['curl', '-s', '--max-time', '30', url],
+            ['curl', '-s', '-A', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', '--max-time', '30', url],
             capture_output=True,
             text=True,
             timeout=60
@@ -28,18 +28,17 @@ def fetch_page(url: str) -> str:
 
 def parse_products(html: str, store: str) -> list:
     """Parse products from HTML"""
-    # Simple regex parsing for when lxml not available
     products = []
     
-    # Find product-thumb blocks
-    pattern = r'class="product-thumb"[^>]*>.*?</div>'
+    # Find product-thumb blocks (inside product-layout)
+    pattern = r'product-thumb[^>]*>.*?</div>\s*</div>'
     matches = re.findall(pattern, html, re.DOTALL)
     
     for match in matches[:50]:
         # Extract name
         name_match = re.search(r'class="product-name"[^>]*>([^<]+)</a>', match)
         # Extract price
-        price_match = re.search(r'class="price_no_format"[^>]*>([^<]+)</', match)
+        price_match = re.search(r'class="price[^"]*"[^>]*>([^<]+)</span>', match)
         
         if name_match and price_match:
             name = name_match.group(1).strip()

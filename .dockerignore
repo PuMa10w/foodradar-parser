@@ -1,0 +1,15 @@
+**/.git
+**/.next
+**/node_modules
+**/dist
+**/.env*
+**/.env.production
+**/k8s
+**/.github
+**/docs
+**/*.md
+**/*.log
+npm-debug.log*
+Dockerfile*
+.dockerignore
+.gitignore

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/foodradar/foodradar-frontend:latest
+          image: ghcr.io/PuMa10w/foodradar-parser/foodradar-frontend:latest
           ports:
             - containerPort: 3000
           env:
@@ -37,7 +37,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/foodradar/foodradar-backend:latest
+          image: ghcr.io/PuMa10w/foodradar-parser/foodradar-backend:latest
           ports:
             - containerPort: 4000
           env:
